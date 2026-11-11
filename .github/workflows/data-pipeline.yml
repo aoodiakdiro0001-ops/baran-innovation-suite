@@ -63,10 +63,12 @@ jobs:
       # ============================================================
       - name: "🔄 Run ETL Pipeline"
         if: github.event.inputs.mode != 'weekly_report' || github.event_name == 'schedule'
+        env:
+          GH_INPUT_SOURCE_FILE: ${{ github.event.inputs.source_file || 'data/raw.csv' }}
         run: |
-          if [ -f "${{ github.event.inputs.source_file || 'data/raw.csv' }}" ]; then
+          if [ -f "$GH_INPUT_SOURCE_FILE" ]; then
             python scanner/data/etl_pipeline.py \
-              --input="${{ github.event.inputs.source_file || 'data/raw.csv' }}" \
+              --input="$GH_INPUT_SOURCE_FILE" \
               --output=processed/clean_data.parquet \
               --source=csv
           else
@@ -185,10 +187,12 @@ jobs:
       # ============================================================
       - name: "✅ Summary"
         if: always()
+        env:
+          GH_INPUT_MODE: ${{ github.event.inputs.mode || 'scheduled' }}
         run: |
           echo "### 📊 Data-Nexus ZeroBaran — تقرير المعالجة" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**الوضع:** \`${{ github.event.inputs.mode || 'scheduled' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الوضع:** \`$GH_INPUT_MODE\`" >> $GITHUB_STEP_SUMMARY
           if [ -f "processed/clean_data_report.json" ]; then
             cat processed/clean_data_report.json | python3 -c "
           import json, sys

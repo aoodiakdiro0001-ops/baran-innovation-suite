@@ -67,17 +67,20 @@ jobs:
       # ============================================================
       - name: "📈 Track Keyword Rankings"
         if: github.event.inputs.mode != 'weekly_report' || github.event_name == 'schedule'
+        env:
+          GH_INPUT_KEYWORDS_FILE: ${{ github.event.inputs.keywords_file || 'keywords.txt' }}
+          GH_INPUT_TARGET_SITE: ${{ github.event.inputs.target_site || 'sentinelbaran.io' }}
         run: |
-          if [ -f "${{ github.event.inputs.keywords_file || 'keywords.txt' }}" ]; then
+          if [ -f "$GH_INPUT_KEYWORDS_FILE" ]; then
             python scanner/seo/rank_tracker.py \
-              --keywords="${{ github.event.inputs.keywords_file || 'keywords.txt' }}" \
-              --target="${{ github.event.inputs.target_site || 'sentinelbaran.io' }}" \
+              --keywords="$GH_INPUT_KEYWORDS_FILE" \
+              --target="$GH_INPUT_TARGET_SITE" \
               --output=results/rank-snapshots.json
           else
             echo "⚠️ ملف الكلمات غير موجود. استخدام كلمة تجريبية."
             python scanner/seo/rank_tracker.py \
               --keyword="cyber security scan" \
-              --target="${{ github.event.inputs.target_site || 'sentinelbaran.io' }}" \
+              --target="$GH_INPUT_TARGET_SITE" \
               --output=results/rank-snapshots.json
           fi
         continue-on-error: true
@@ -175,11 +178,14 @@ jobs:
       # ============================================================
       - name: "✅ Summary"
         if: always()
+        env:
+          GH_INPUT_MODE: ${{ github.event.inputs.mode || 'scheduled' }}
+          GH_INPUT_TARGET_SITE: ${{ github.event.inputs.target_site || 'sentinelbaran.io' }}
         run: |
           echo "### 📈 SEO-GhostBaran — تقرير الرصد" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**الوضع:** \`${{ github.event.inputs.mode || 'scheduled' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**الموقع المستهدف:** \`${{ github.event.inputs.target_site || 'sentinelbaran.io' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الوضع:** \`$GH_INPUT_MODE\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الموقع المستهدف:** \`$GH_INPUT_TARGET_SITE\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ -f "results/rank-snapshots.json" ]; then
             echo "**نتائج التتبع:**" >> $GITHUB_STEP_SUMMARY

@@ -86,14 +86,17 @@ jobs:
       # ============================================================
       - name: "📥 Prepare Input"
         id: input
+        env:
+          GH_INPUT_INPUT_IMAGE_URL: ${{ github.event.inputs.input_image_url }}
+          GH_INPUT_PROMPT: ${{ github.event.inputs.prompt }}
         run: |
-          if [ -n "${{ github.event.inputs.input_image_url }}" ]; then
+          if [ -n "$GH_INPUT_INPUT_IMAGE_URL" ]; then
             echo "📥 تنزيل صورة من URL..."
-            curl -sSL -o raw/input.png "${{ github.event.inputs.input_image_url }}"
+            curl -sSL -o raw/input.png "$GH_INPUT_INPUT_IMAGE_URL"
             ls -la raw/
             echo "input_type=image" >> $GITHUB_ENV
-          elif [ -n "${{ github.event.inputs.prompt }}" ]; then
-            echo "💬 استخدام prompt نصي: ${{ github.event.inputs.prompt }}"
+          elif [ -n "$GH_INPUT_PROMPT" ]; then
+            echo "💬 استخدام prompt نصي: $GH_INPUT_PROMPT"
             echo "input_type=text" >> $GITHUB_ENV
           else
             echo "⚠️ لا مدخل. استخدام prompt تجريبي."
@@ -105,18 +108,21 @@ jobs:
       # 2. توليد المجسم الخام عبر Hugging Face
       # ============================================================
       - name: "🎭 Generate 3D Mesh (TripoSR/Shap-E)"
+        env:
+          GH_INPUT_MODEL_SOURCE: ${{ github.event.inputs.model_source || 'TripoSR' }}
+          GH_INPUT_PROMPT: ${{ github.event.inputs.prompt || 'ancient greek marble statue' }}
         run: |
           if [ "$input_type" = "image" ]; then
             python scanner/spatial/triposr_generator.py \
               --input=raw/input.png \
               --output=raw/raw_mesh.obj \
-              --model="${{ github.event.inputs.model_source || 'TripoSR' }}"
+              --model="$GH_INPUT_MODEL_SOURCE"
           else
-            PROMPT="${{ github.event.inputs.prompt || 'ancient greek marble statue' }}"
+            PROMPT="$GH_INPUT_PROMPT"
             python scanner/spatial/triposr_generator.py \
               --prompt="$PROMPT" \
               --output=raw/raw_mesh.obj \
-              --model="${{ github.event.inputs.model_source || 'TripoSR' }}"
+              --model="$GH_INPUT_MODEL_SOURCE"
           fi
         continue-on-error: true
 
@@ -124,12 +130,15 @@ jobs:
       # 3. معالجة Blender Headless (Decimation + UV + Textures)
       # ============================================================
       - name: "🔧 Blender Post-Processing"
+        env:
+          GH_INPUT_OUTPUT_FORMAT: ${{ github.event.inputs.output_format || 'glb' }}
+          GH_INPUT_DECIMATE_RATIO: ${{ github.event.inputs.decimate_ratio || '0.15' }}
         run: |
-          OUTPUT_FORMAT="${{ github.event.inputs.output_format || 'glb' }}"
+          OUTPUT_FORMAT="$GH_INPUT_OUTPUT_FORMAT"
           python scanner/spatial/blender_processor.py \
             --input=raw/raw_mesh.obj \
             --output=processed/final_asset.$OUTPUT_FORMAT \
-            --decimate=${{ github.event.inputs.decimate_ratio || '0.15' }} \
+            --decimate=$GH_INPUT_DECIMATE_RATIO \
             --uv-maps \
             --textures
         continue-on-error: true
@@ -160,8 +169,10 @@ jobs:
       # ============================================================
       - name: "📨 Deliver via Telegram"
         if: github.event.inputs.deliver_to_telegram == 'true' && env.SPATIAL_TELEGRAM_BOT_TOKEN != '' && env.SPATIAL_TELEGRAM_CHAT_ID != ''
+        env:
+          GH_INPUT_OUTPUT_FORMAT: ${{ github.event.inputs.output_format || 'glb' }}
         run: |
-          OUTPUT_FORMAT="${{ github.event.inputs.output_format || 'glb' }}"
+          OUTPUT_FORMAT="$GH_INPUT_OUTPUT_FORMAT"
           ASSET_PATH="processed/final_asset.$OUTPUT_FORMAT"
           REPORT_PATH="processed/final_asset_report.json"
           if [ -f "$ASSET_PATH" ]; then
@@ -190,12 +201,16 @@ jobs:
       # ============================================================
       - name: "✅ Summary"
         if: always()
+        env:
+          GH_INPUT_MODEL_SOURCE: ${{ github.event.inputs.model_source || 'TripoSR' }}
+          GH_INPUT_OUTPUT_FORMAT: ${{ github.event.inputs.output_format || 'glb' }}
+          GH_INPUT_DECIMATE_RATIO: ${{ github.event.inputs.decimate_ratio || '0.15' }}
         run: |
           echo "### 🎭 Spatial-ZeroBaran — 3D Pipeline" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**النموذج:** \`${{ github.event.inputs.model_source || 'TripoSR' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**الصيغة:** \`${{ github.event.inputs.output_format || 'glb' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**Decimation:** \`${{ github.event.inputs.decimate_ratio || '0.15' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**النموذج:** \`$GH_INPUT_MODEL_SOURCE\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الصيغة:** \`$GH_INPUT_OUTPUT_FORMAT\`" >> $GITHUB_STEP_SUMMARY
+          echo "**Decimation:** \`$GH_INPUT_DECIMATE_RATIO\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ -f "processed/final_asset_report.json" ]; then
             cat processed/final_asset_report.json | python3 -c "

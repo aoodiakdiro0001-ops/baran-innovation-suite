@@ -58,9 +58,12 @@ jobs:
       # ============================================================
       - name: "🤖 Health Check (uptime)"
         id: health
+        env:
+          GH_INPUT_CHECK_ALL: ${{ github.event.inputs.check_all }}
+          GH_INPUT_SPECIFIC_SERVICE_URL: ${{ github.event.inputs.specific_service_url }}
         run: |
-          if [ "${{ github.event.inputs.check_all }}" = "false" ] && [ -n "${{ github.event.inputs.specific_service_url }}" ]; then
-            TARGET="${{ github.event.inputs.specific_service_url }}"
+          if [ "$GH_INPUT_CHECK_ALL" = "false" ] && [ -n "$GH_INPUT_SPECIFIC_SERVICE_URL" ]; then
+            TARGET="$GH_INPUT_SPECIFIC_SERVICE_URL"
           else
             # Default: check the main API endpoint (replace with multi-service loop in production)
             TARGET="https://api.sentinelbaran.io/health"
@@ -115,6 +118,8 @@ jobs:
         if: |
           github.event.inputs.auto_heal == 'true' &&
           (steps.health.outcome == 'failure' || steps.health.conclusion == 'failure')
+        env:
+          GH_RUN_ID: ${{ github.run_id }}
         run: |
           # Determine best action from diagnosis if available
           ACTION="restart_service"
@@ -124,7 +129,7 @@ jobs:
           fi
 
           python scanner/aiops/auto_remediation.py \
-            --incident-id="INC-${{ github.run_id }}" \
+            --incident-id="INC-$GH_RUN_ID" \
             --action="$ACTION" \
             --service="$SERVICE" \
             --dry-run \
@@ -139,14 +144,16 @@ jobs:
           always() &&
           env.AIOPS_TELEGRAM_BOT_TOKEN != '' &&
           env.AIOPS_TELEGRAM_CHAT_ID != ''
+        env:
+          GH_INPUT_AUTO_HEAL: ${{ github.event.inputs.auto_heal || 'true' }}
         run: |
           python scanner/aiops/telegram_alerts.py --inline='{
             "severity": "critical",
-            "server": "${{ steps.health.outputs.TARGET || 'api' }}",
+            "server": "$${{ steps.health.outputs.TARGET || 'api' }}",
             "type": "downtime",
             "title": "AIOps health check failed",
             "rootCause": "AI diagnosis pending — see workflow logs",
-            "action": "Auto-remediation attempted (${{ github.event.inputs.auto_heal || 'true' }})",
+            "action": "Auto-remediation attempted ($GH_INPUT_AUTO_HEAL)",
             "status": "investigating",
             "duration": "0"
           }' || true
@@ -168,12 +175,15 @@ jobs:
       # ============================================================
       - name: "✅ Summary"
         if: always()
+        env:
+          GH_INPUT_CHECK_ALL: ${{ github.event.inputs.check_all || 'true' }}
+          GH_INPUT_AUTO_HEAL: ${{ github.event.inputs.auto_heal || 'true' }}
         run: |
           echo "### 🤖 AIOps-ZeroBaran — تقرير المراقبة" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**الهدف:** \`${{ steps.health.outputs.TARGET || 'api' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**فحص شامل:** \`${{ github.event.inputs.check_all || 'true' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**إصلاح ذاتي:** \`${{ github.event.inputs.auto_heal || 'true' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الهدف:** \`$${{ steps.health.outputs.TARGET || 'api' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**فحص شامل:** \`$GH_INPUT_CHECK_ALL\`" >> $GITHUB_STEP_SUMMARY
+          echo "**إصلاح ذاتي:** \`$GH_INPUT_AUTO_HEAL\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ -f "aiops-out/health-report.json" ]; then
             cat aiops-out/health-report.json | python3 -c "
