@@ -45,17 +45,22 @@ jobs:
         run: |
           pip install semgrep
           curl -sSL https://github.com/projectdiscovery/nuclei/releases/download/v3.3.0/nuclei_3.3.0_linux_amd64.zip -o nuclei.zip
-          unzip nuclei.zip
-          sudo mv nuclei /usr/local/bin/
+          mkdir -p .nuclei-bin
+          unzip -q -o nuclei.zip -d .nuclei-bin
+          sudo mv .nuclei-bin/nuclei /usr/local/bin/
+          rm -rf .nuclei-bin nuclei.zip
           sudo apt-get update -qq && sudo apt-get install -y -qq nmap
 
       - name: "🛡️ Full Scheduled Scan"
+        env:
+          GH_INPUT_TARGET: ${{ github.event.inputs.target || '.' }}
+          GH_SHA: ${{ github.sha }}
         run: |
           python scanner/scanner.py \
-            --target="${{ github.event.inputs.target || '.' }}" \
+            --target="$GH_INPUT_TARGET" \
             --scan-type=full \
             --output=scan-results/scan-results.json \
-            --commit-sha="${{ github.sha }}" \
+            --commit-sha="$GH_SHA" \
             --triggered-by=cron
 
       - name: "🧠 AI Analysis"
@@ -68,11 +73,13 @@ jobs:
 
       - name: "💾 Archive in Supabase"
         if: env.SUPABASE_URL != '' && env.SUPABASE_ANON_KEY != ''
+        env:
+          GH_INPUT_TARGET: ${{ github.event.inputs.target || github.repository }}
         run: |
           python scanner/supabase_client.py \
             --action=save-scan \
             --report=ai-reports/ai-report.json \
-            --target="${{ github.event.inputs.target || github.repository }}" \
+            --target="$GH_INPUT_TARGET" \
             --scan-type=full \
             --triggered-by=cron
 

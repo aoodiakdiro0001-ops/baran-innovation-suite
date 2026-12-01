@@ -96,8 +96,10 @@ jobs:
       # ============================================================
       - name: "🌐 Download Image (if URL provided)"
         if: github.event.inputs.image_url != ''
+        env:
+          GH_INPUT_IMAGE_URL: ${{ github.event.inputs.image_url }}
         run: |
-          curl -sSL -o uploads/source.jpg "${{ github.event.inputs.image_url }}"
+          curl -sSL -o uploads/source.jpg "$GH_INPUT_IMAGE_URL"
           ls -la uploads/
         continue-on-error: true
 
@@ -117,13 +119,16 @@ jobs:
       # ============================================================
       - name: "🎨 Process Images (rembg + AI composite)"
         if: env.source_image != 'none'
+        env:
+          GH_INPUT_PROCESS_TYPE: ${{ github.event.inputs.process_type || 'full' }}
+          GH_INPUT_BACKGROUND_STYLE: ${{ github.event.inputs.background_style || 'studio' }}
         run: |
           if [ -n "$(ls uploads/ 2>/dev/null)" ]; then
             python scanner/pixel/batch_processor.py \
               --folder=uploads/ \
               --output=results/ \
-              --process=${{ github.event.inputs.process_type || 'full' }} \
-              --style=${{ github.event.inputs.background_style || 'studio' }}
+              --process=$GH_INPUT_PROCESS_TYPE \
+              --style=$GH_INPUT_BACKGROUND_STYLE
           else
             echo "⚠️ لا توجد صور للمعالجة"
           fi
@@ -173,11 +178,14 @@ jobs:
       # ============================================================
       - name: "✅ Summary"
         if: always()
+        env:
+          GH_INPUT_PROCESS_TYPE: ${{ github.event.inputs.process_type || 'full' }}
+          GH_INPUT_BACKGROUND_STYLE: ${{ github.event.inputs.background_style || 'studio' }}
         run: |
           echo "### 🎨 Pixel-ZeroBaran — معالجة الصور" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**نوع المعالجة:** \`${{ github.event.inputs.process_type || 'full' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**نمط الخلفية:** \`${{ github.event.inputs.background_style || 'studio' }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**نوع المعالجة:** \`$GH_INPUT_PROCESS_TYPE\`" >> $GITHUB_STEP_SUMMARY
+          echo "**نمط الخلفية:** \`$GH_INPUT_BACKGROUND_STYLE\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "**النتائج:**" >> $GITHUB_STEP_SUMMARY
           if [ -d "results" ]; then

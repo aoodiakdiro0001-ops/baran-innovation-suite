@@ -73,8 +73,10 @@ jobs:
 
           # Nuclei (Go DAST)
           curl -sSL https://github.com/projectdiscovery/nuclei/releases/download/v3.3.0/nuclei_3.3.0_linux_amd64.zip -o nuclei.zip
-          unzip nuclei.zip
-          sudo mv nuclei /usr/local/bin/
+          mkdir -p .nuclei-bin
+          unzip -q -o nuclei.zip -d .nuclei-bin
+          sudo mv .nuclei-bin/nuclei /usr/local/bin/
+          rm -rf .nuclei-bin nuclei.zip
           nuclei -version
 
           # Nmap (Network scanner)
@@ -92,13 +94,18 @@ jobs:
       # ============================================================
       - name: "🛡️ Run Security Scan (Semgrep + Nuclei + Nmap)"
         id: scan
+        env:
+          GH_INPUT_TARGET: ${{ github.event.inputs.target || '.' }}
+          GH_INPUT_SCAN_TYPE: ${{ github.event.inputs.scan_type || 'full' }}
+          GH_SHA: ${{ github.sha }}
+          GH_INPUT_TRIGGERED_BY: ${{ github.event.inputs.triggered_by || 'push' }}
         run: |
           python scanner/scanner.py \
-            --target="${{ github.event.inputs.target || '.' }}" \
-            --scan-type="${{ github.event.inputs.scan_type || 'full' }}" \
+            --target="$GH_INPUT_TARGET" \
+            --scan-type="$GH_INPUT_SCAN_TYPE" \
             --output=scan-results/scan-results.json \
-            --commit-sha="${{ github.sha }}" \
-            --triggered-by="${{ github.event.inputs.triggered_by || 'push' }}"
+            --commit-sha="$GH_SHA" \
+            --triggered-by="$GH_INPUT_TRIGGERED_BY"
         continue-on-error: true
 
       - name: "📤 Upload Scan Results"
@@ -144,13 +151,17 @@ jobs:
       # ============================================================
       - name: "💾 Save to Supabase"
         if: hashFiles('ai-reports/ai-report.json') != '' && env.SUPABASE_URL != '' && env.SUPABASE_ANON_KEY != ''
+        env:
+          GH_INPUT_TARGET: ${{ github.event.inputs.target || github.repository }}
+          GH_INPUT_SCAN_TYPE: ${{ github.event.inputs.scan_type || 'full' }}
+          GH_INPUT_TRIGGERED_BY: ${{ github.event.inputs.triggered_by || 'push' }}
         run: |
           python scanner/supabase_client.py \
             --action=save-scan \
             --report=ai-reports/ai-report.json \
-            --target="${{ github.event.inputs.target || github.repository }}" \
-            --scan-type="${{ github.event.inputs.scan_type || 'full' }}" \
-            --triggered-by="${{ github.event.inputs.triggered_by || 'push' }}"
+            --target="$GH_INPUT_TARGET" \
+            --scan-type="$GH_INPUT_SCAN_TYPE" \
+            --triggered-by="$GH_INPUT_TRIGGERED_BY"
         continue-on-error: true
 
       # ============================================================
@@ -176,12 +187,16 @@ jobs:
 
       - name: "✅ Scan Complete Summary"
         if: always()
+        env:
+          GH_INPUT_TARGET: ${{ github.event.inputs.target || github.repository }}
+          GH_INPUT_SCAN_TYPE: ${{ github.event.inputs.scan_type || 'full' }}
+          GH_SHA: ${{ github.sha }}
         run: |
           echo "### 🛡️ Cyber-SentinelBaran Security Scan Complete" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**الهدف:** \`${{ github.event.inputs.target || github.repository }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**نوع الفحص:** \`${{ github.event.inputs.scan_type || 'full' }}\`" >> $GITHUB_STEP_SUMMARY
-          echo "**الكوميت:** \`${{ github.sha }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الهدف:** \`$GH_INPUT_TARGET\`" >> $GITHUB_STEP_SUMMARY
+          echo "**نوع الفحص:** \`$GH_INPUT_SCAN_TYPE\`" >> $GITHUB_STEP_SUMMARY
+          echo "**الكوميت:** \`$GH_SHA\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ -f "ai-reports/ai-report.json" ]; then
             echo "📊 **التقرير الكامل:** تحميل من الـ artifacts أعلاه" >> $GITHUB_STEP_SUMMARY
