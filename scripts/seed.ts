@@ -486,7 +486,7 @@ async function seed() {
     db.setting.create({ data: { key: "GUMROAD_STORE_URL", value: "https://baranavi.gumroad.com/" } }),
     db.setting.create({ data: { key: "BINANCE_REFERRAL_URL", value: "https://www.binance.com/activity/referral-entry/CPA?ref=CPA_006Q5UBO64" } }),
     db.setting.create({ data: { key: "POCKET_FRIENDS_REFERRAL_URL", value: "https://pocket-friends.co/r/hvb4v0f1tt" } }),
-    db.setting.create({ data: { key: "SOLANA_WALLET_ADDRESS", value: "" } }), // أضف يدوياً لاحقاً
+    db.setting.create({ data: { key: "SOLANA_WALLET_ADDRESS", value: "8tNBdGZneouj7MDJwX9GwLhujkEJTQHgUaJXTgRCsVyq" } }),
     db.setting.create({ data: { key: "EVM_WALLET_ADDRESS", value: "0xDda2b17Dc7437700DE7EeFe564610a1976de6c" } }), // عنوان عام فقط
   ]);
 

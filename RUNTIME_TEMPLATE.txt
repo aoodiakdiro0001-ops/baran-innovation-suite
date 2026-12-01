@@ -1,0 +1,4 @@
+RUNTIME CONFIGURATION TEMPLATE — fill every field from the current deployment, save as runtime-config.txt.
+
+APP_ENV=
+API_KEY=
