@@ -1,4 +1,5 @@
 # 🛡️ Cyber-SentinelBaran
+🌐 **Live demo & full catalog:** https://baranavi-security-tools.vercel.app/ · Old suite: https://baran-innovation-suite.vercel.app
 
 <div dir="rtl">
 
