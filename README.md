@@ -1,4 +1,6 @@
 # 🛡️ Cyber-SentinelBaran
+🎬 **Demo (GIF):** https://public-files.gumroad.com/3kzezssdf8wvoz2f4t6nofpqvj0p
+🛒 **Get Pro:** ExposedScan https://baranavi.gumroad.com/l/pjxxx · IndexLens https://baranavi.gumroad.com/l/vmnkiz
 🌐 **Live demo & full catalog:** https://baranavi-security-tools.vercel.app/ · Old suite: https://baran-innovation-suite.vercel.app
 
 <div dir="rtl">
