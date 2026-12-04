@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "//": "Project policy: 100% free/open-source stack. Full registry in FREE_STACK/registry.json (loaded as instructions via FREE_STACK/README.md).",
+  "model": "opencode/mimo-v2.6-flash-free",
+  "instructions": ["FREE_STACK/README.md"]
+}

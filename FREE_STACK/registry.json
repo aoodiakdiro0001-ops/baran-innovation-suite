@@ -1,0 +1,201 @@
+{
+  "$comment": "Machine-readable registry of the free/open-source stack approved for this project. Secrets are referenced by path only — never by value. Regenerate/verify with tools.opencode.models({type:'chat', all:true}) and filter cost==0.",
+  "meta": {
+    "generated": "2026-12-04",
+    "opencode_version": "1.19.5",
+    "platform": "win32",
+    "policy": "free-and-open-source-only",
+    "total_free_models_indexed": 51
+  },
+  "policy": {
+    "approved_sources": [
+      "opencode/*-free",
+      "groq/*",
+      "openrouter/*:free",
+      "ollama/*",
+      "lmstudio/*",
+      "vercel/*"
+    ],
+    "default_model": "opencode/mimo-v2.6-flash-free",
+    "default_agent": "menay (local ollama/qwen3:8b)",
+    "local_first_for_sensitive_tasks": true,
+    "paid_subscriptions_allowed": false
+  },
+  "providers": [
+    {
+      "id": "opencode",
+      "kind": "hosted-free",
+      "status": "active",
+      "auth": "built-in (no key required)",
+      "models": [
+        { "id": "opencode/mimo-v2.6-flash-free", "name": "MiMo-V2.6-Flash Free", "status": "active", "note": "current session default" },
+        { "id": "opencode/deepseek-v4.1-flash-free", "name": "DeepSeek V4.1 Flash Free", "status": "active" },
+        { "id": "opencode/nemotron-3.5-super-vl-free", "name": "Nemotron 3.5 Super VL Free", "status": "active" },
+        { "id": "opencode/nemotron-3.5-lightning-free", "name": "Nemotron 3.5 Lightning Free", "status": "active" },
+        { "id": "opencode/hy4-flash-free", "name": "Hy4 Flash Free", "status": "active" },
+        { "id": "opencode/iceman-free", "name": "Iceman Free", "status": "active" },
+        { "id": "opencode/flint-40b-free", "name": "Flint 40B Free", "status": "active" },
+        { "id": "opencode/seaglass-alpha-free", "name": "Seaglass Alpha Free", "status": "active" },
+        { "id": "opencode/tidepool-alpha-free", "name": "Tidepool Alpha Free", "status": "active" },
+        { "id": "opencode/big-pickle", "name": "Big Pickle", "status": "active" },
+        { "id": "opencode/subq-savant-1.4-free", "name": "SubQ Savant 1.4 Free", "status": "beta" }
+      ]
+    },
+    {
+      "id": "groq",
+      "kind": "free-tier",
+      "status": "active",
+      "auth": "GROQ key in ~/.secrets/opencode/groq.key via {file:}",
+      "baseURL": "https://api.groq.com/openai/v1",
+      "models": [
+        { "id": "groq/gpt-oss-120b", "name": "GPT-OSS 120B", "context": 131072, "status": "active" },
+        { "id": "groq/gpt-oss-20b", "name": "GPT-OSS 20B", "context": 131072, "status": "active", "note": "connectivity verified 2026-12-04" },
+        { "id": "groq/qwen3.8-27b", "name": "Qwen 3.8 27B", "context": 131072, "status": "active" },
+        { "id": "groq/allam-2-7b", "name": "Allam 2 7B (Arabic)", "context": 131072, "status": "active", "note": "best free Arabic model" }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "kind": "free-tagged",
+      "status": "active",
+      "auth": "OPENROUTER key in ~/.secrets/opencode/openrouter.key via {file:}",
+      "models": [
+        { "id": "openrouter/nemotron-super", "name": "Nemotron 3.5 Super VL (Free)" },
+        { "id": "openrouter/nemotron-lightning", "name": "Nemotron 3.5 Lightning (Free)" },
+        { "id": "openrouter/nemotron-3-ultra", "name": "Nemotron 3 Ultra 550B (Free)" },
+        { "id": "openrouter/nemotron-nano", "name": "Nemotron 3 Nano Reasoning (Free)" },
+        { "id": "openrouter/gemma-4-31b", "name": "Gemma 4 31B (Free)" },
+        { "id": "openrouter/gemma-4-26b", "name": "Gemma 4 26B (Free)" },
+        { "id": "openrouter/inkling", "name": "Inkling (Free)" },
+        { "id": "openrouter/inkling-small", "name": "Inkling Small (Free)" },
+        { "id": "openrouter/north-mini-code", "name": "North Mini Code (Free)" },
+        { "id": "openrouter/flint", "name": "Flint v1.0 (Free)" },
+        { "id": "openrouter/xing4", "name": "Xing 4.0 29B (Free)" },
+        { "id": "openrouter/lfm-2.5", "name": "LFM 2.5 2.6B (Free)" },
+        { "id": "openrouter/dots-3-note", "name": "DOTS 3 Note (Free)" }
+      ]
+    },
+    {
+      "id": "ollama",
+      "kind": "local",
+      "status": "active",
+      "auth": "none (localhost)",
+      "privacy": "full — data never leaves machine",
+      "models": [
+        { "id": "ollama/qwen3:8b", "name": "qwen3:8b", "note": "global default model + menay agent" },
+        { "id": "ollama/qwen2.5-coder:14b", "name": "qwen2.5-coder:14b" },
+        { "id": "ollama/qwen2.5-coder:latest", "name": "qwen2.5-coder:latest" }
+      ]
+    },
+    {
+      "id": "lmstudio",
+      "kind": "local",
+      "status": "configured",
+      "auth": "none (localhost)",
+      "models": [
+        { "id": "lmstudio/google/gemma-4-e4b", "name": "Gemma 4 E4B" },
+        { "id": "lmstudio/mimo-v2.6-distill-qwen-9b-ablitrated", "name": "MiMo v2.6 Distill Qwen 9B" },
+        { "id": "lmstudio/qwen2.5-coder-7b-instruct-abliterated", "name": "Qwen2.5 Coder 7B" }
+      ]
+    },
+    {
+      "id": "vercel",
+      "kind": "free",
+      "status": "active",
+      "models": [
+        { "id": "vercel/recursive/flint-v1.1", "name": "Flint v1.1" },
+        { "id": "vercel/reflection/beam-contributor", "name": "Beam 1.0 Contributor" },
+        { "id": "vercel/scaledown/toolcall", "name": "Toolcall" },
+        { "id": "vercel/stealth/glyph-cluster", "name": "Glyph Cluster" },
+        { "id": "vercel/nvidia/nemotron-3.5-lightning-free", "name": "Nemotron 3.5 Lightning Free" }
+      ]
+    }
+  ],
+  "features": {
+    "lsp": {
+      "enabled": true,
+      "config": "global opencode.json -> \"lsp\": true",
+      "servers_installed": [
+        "typescript-language-server",
+        "pyright-langserver",
+        "bash-language-server",
+        "vscode-json-language-server",
+        "vscode-css-language-server",
+        "vscode-html-language-server",
+        "vscode-eslint-language-server",
+        "vscode-markdown-language-server",
+        "rust-analyzer (pre-existing, cargo)"
+      ],
+      "installed_on": "2026-12-04",
+      "install_command": "npm install -g typescript-language-server typescript pyright bash-language-server vscode-langservers-extracted"
+    },
+    "plugins": [
+      {
+        "id": "menay-failover",
+        "path": "~/.config/opencode/plugins/menay-failover/index.ts",
+        "status": "active",
+        "purpose": "On cloud quota/rate-limit errors (429/402), hand the session to the local menay agent (ollama/qwen3:8b) and retry — keeps work running on zero tokens."
+      }
+    ],
+    "mcp_servers": [
+      { "name": "browse", "type": "local", "command": "browse.exe mcp", "status": "active", "purpose": "real browser automation (tabs, clicks, uploads, screenshots)" }
+    ],
+    "skills": {
+      "vendor_dirs": [
+        { "path": "~/.config/opencode/vendor/superpowers/skills", "count": 15 },
+        { "path": "~/.config/opencode/vendor/ECC/.agents/skills", "count": 47 },
+        { "path": "~/.config/opencode/vendor/impeccable/.opencode/skills", "count": 1 },
+        { "path": "~/.config/opencode/vendor/security-audit-skill/skills", "count": 1 }
+      ],
+      "total": 64
+    },
+    "background_automation": {
+      "tool": "OpenCode automations (at / every / cron / event triggers)",
+      "active": [
+        {
+          "id": "aut_23d82a9b2001tUFj7wS0dHe8qB",
+          "name": "5-star review request + Gumroad Discover check",
+          "next_due": "2026-12-08T10:00 Europe/Istanbul",
+          "status": "active"
+        }
+      ],
+      "completed": [
+        { "id": "aut_23d86526f001RUw7Acq5rkMPee", "name": "Command 3 - DEV.to + Hashnode publish", "status": "done", "outcome": "fired" }
+      ]
+    },
+    "sessions": {
+      "export": "opencode export <sessionID> [--sanitize] (JSON)",
+      "import": "opencode import <file>",
+      "stats": "opencode stats (token usage/cost)",
+      "worktrees": "opencode worktree_create/list/remove via tools.opencode.*",
+      "sharing_note": "use --sanitize to redact sensitive data before sharing exported sessions"
+    },
+    "custom_tools": {
+      "code_mode": "tools.execute + tools.search for scripted tool composition",
+      "how_to_add": "plugins (hooks/tools), MCP servers (opencode mcp add), skills (SKILL.md dirs), commands (prompt templates)"
+    }
+  },
+  "secrets": {
+    "directory": "C:/Users/Excaliburr/.secrets/opencode",
+    "files": [
+      { "file": "groq.key", "used_by": "providers.groq.settings.apiKey via {file:}", "acl": "owner-only" },
+      { "file": "openrouter.key", "used_by": "providers.openrouter.settings.apiKey via {file:}", "acl": "owner-only" }
+    ],
+    "rules": [
+      "never commit secrets — .gitignore covers .secrets/ and .env*",
+      "never inline keys in opencode.json or source code",
+      "X credentials live in %TEMP%/opencode/x-credentials.txt (outside git)"
+    ]
+  },
+  "verification": {
+    "last_run": "2026-12-04",
+    "checks": [
+      { "check": "free model inventory (tools.opencode.models all=true)", "result": "51 free models" },
+      { "check": "config JSON valid after {file:} migration", "result": "pass" },
+      { "check": "no inline API keys remain in global config", "result": "pass" },
+      { "check": "config hot-reload (config.updated/provider.updated, no errors)", "result": "pass" },
+      { "check": "groq gpt-oss-20b live call", "result": "see USAGE_LOG.md" },
+      { "check": "LSP servers resolvable on PATH", "result": "8/8 new + rust-analyzer" }
+    ]
+  }
+}
