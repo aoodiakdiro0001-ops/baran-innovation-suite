@@ -32,4 +32,8 @@ Append one entry per completed task. Format:
   9 servers installed, `{file:}` secret migration to `~/.secrets/opencode/`
   (ACL-locked), plugin audit (menay-failover active), automations audit,
   project instructions wired to `FREE_STACK/README.md`
-- Outcome: done — see `registry.json` `verification` block
+- Outcome: done — both isolated keys proven live:
+  Groq `openai/gpt-oss-20b` → `FREE_STACK_OK`;
+  OpenRouter `liquid/lfm-3-1.7b:free` → `FREE_STACK_OK` (auth: 436 models listed).
+  Note: OpenRouter `:free` models rate-limit with HTTP 429 — rotate to another
+  free model and retry. See `registry.json` `verification` block.

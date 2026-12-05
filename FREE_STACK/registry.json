@@ -188,14 +188,17 @@
     ]
   },
   "verification": {
-    "last_run": "2026-12-04",
+    "last_run": "2026-12-05",
     "checks": [
       { "check": "free model inventory (tools.opencode.models all=true)", "result": "51 free models" },
       { "check": "config JSON valid after {file:} migration", "result": "pass" },
       { "check": "no inline API keys remain in global config", "result": "pass" },
       { "check": "config hot-reload (config.updated/provider.updated, no errors)", "result": "pass" },
-      { "check": "groq gpt-oss-20b live call", "result": "see USAGE_LOG.md" },
-      { "check": "LSP servers resolvable on PATH", "result": "8/8 new + rust-analyzer" }
+      { "check": "groq key file -> live completion (openai/gpt-oss-20b)", "result": "pass — FREE_STACK_OK (HTTP 200, 78 in / 36 out tokens)" },
+      { "check": "openrouter key file -> auth + live completion (liquid/lfm-3-1.7b:free)", "result": "pass — FREE_STACK_OK (436 models listed, HTTP 200)" },
+      { "check": "openrouter free-tier behavior", "result": "expected 429 rate limits on :free models — retry with alternate model works" },
+      { "check": "LSP servers resolvable on PATH", "result": "8/8 new + rust-analyzer" },
+      { "check": "push to develop triggers no workflow failures", "result": "pass — Security Scan success" }
     ]
   }
 }
