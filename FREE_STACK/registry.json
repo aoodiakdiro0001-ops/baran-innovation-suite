@@ -179,8 +179,14 @@
     "directory": "C:/Users/Excaliburr/.secrets/opencode",
     "files": [
       { "file": "groq.key", "used_by": "providers.groq.settings.apiKey via {file:}", "acl": "owner-only" },
-      { "file": "openrouter.key", "used_by": "providers.openrouter.settings.apiKey via {file:}", "acl": "owner-only" }
+      { "file": "openrouter.key", "used_by": "providers.openrouter.settings.apiKey via {file:}", "acl": "owner-only" },
+      { "file": "hackernews.key", "used_by": "HN account baranavisat (Show HN submissions)", "acl": "owner-only", "created": "2026-12-05" }
     ],
+    "indexnow": {
+      "key": "08b67e75c9d72b3093e70874bfecd001",
+      "key_file": "https://baranavi-security-tools.vercel.app/08b67e75c9d72b3093e70874bfecd001.txt",
+      "note": "public by design (IndexNow protocol) — not a secret; committed to baranavi-security-tools repo"
+    },
     "rules": [
       "never commit secrets — .gitignore covers .secrets/ and .env*",
       "never inline keys in opencode.json or source code",
@@ -198,7 +204,10 @@
       { "check": "openrouter key file -> auth + live completion (liquid/lfm-3-1.7b:free)", "result": "pass — FREE_STACK_OK (436 models listed, HTTP 200)" },
       { "check": "openrouter free-tier behavior", "result": "expected 429 rate limits on :free models — retry with alternate model works" },
       { "check": "LSP servers resolvable on PATH", "result": "8/8 new + rust-analyzer" },
-      { "check": "push to develop triggers no workflow failures", "result": "pass — Security Scan success" }
+      { "check": "push to develop triggers no workflow failures", "result": "pass — Security Scan success" },
+      { "check": "GSC property verified + sitemap submitted", "result": "pass — Success, 1 page discovered (2026-12-05)" },
+      { "check": "IndexNow key live + URL submission", "result": "pass — key HTTP 200, 3 URLs → HTTP 202" },
+      { "check": "search visibility site: on Google/Bing", "result": "0 results at 2026-12-05 — follow-up automation scheduled 2026-12-06" }
     ]
   }
 }
