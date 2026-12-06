@@ -65,3 +65,34 @@ Append one entry per completed task. Format:
     browser (Google rejects sign-in from it). Needs the user's current X
     password or a manual login.
   - Search visibility at start: 0 results site: on Google AND Bing.
+
+## 2026-12-06 - Wave 1: 4 new Gumroad listings published + landing page 13 cards
+
+- Model: `opencode/mimo-v2.6-flash-free` (hosted free)
+- Features: browser MCP (browser.* via code mode), `publisher` subagent
+  (failed 2x -> 3-strike rule: main session took over), Edge headless
+  screenshots, git push to `baran-innovation-suite` (develop) + `baranavi-security-tools` (main)
+- Outcome: done -
+  - **IconForge** live: https://baranavi.gumroad.com/l/abvoga (PWYW min $0,
+    suggested $19; cover, ZIP 97.7 KB, summary+description with (c) 2026 Baran,
+    category Software Development > Software & Plugins, type Full application,
+    language JavaScript, license Commercial, tags favicon/icons/offline/pwa).
+    NOTE: slug `iconforge` is taken globally by another store -> auto-slug `abvoga`.
+  - **CompressLab** live: https://baranavi.gumroad.com/l/compresslab (PWYW
+    $0/$19, ZIP 59.4 KB, tags offline/image compression/privacy/compressor)
+  - **Secure AI Coding Agent Kit** live: https://baranavi.gumroad.com/l/secure-ai-agent-kit
+    ($19, PPP discount verified, ZIP 18.5 KB, type Boilerplate/Starter,
+    tags ai agents/claude code/cursor/security/agentsmd)
+  - **The 60-Minute Security Audit** live: https://baranavi.gumroad.com/l/60-minute-security-audit
+    ($12, ZIP 223.4 KB, category Cybersecurity > Security & Compliance -
+    Gumroad has no Books/Security category, tags security audit/checklist/devsecops/pdf)
+  - Landing page: 9 -> 13 product cards + new "New - Offline Tools & Field
+    Guides" section + 4 JSON-LD entries; pushed `714913c` to
+    `baranavi-security-tools` main (Vercel auto-deploy)
+  - Repo: `STORE_PRODUCTS/` (sources, covers, dist zips, SPEC.md,
+    GUMROAD_LISTINGS.md) + promo docs committed `6e2dce1` to develop
+  - Gotchas learned: Gumroad editor fields reset on reload (re-fill before
+    save); cover upload = Cover button -> "Computer files" hidden input ->
+    files.upload; content ZIP = Content tab hidden input; react-select Tags
+    must be typed with key presses (fill() wipes existing chips); slug field
+    only sticks when the permalink is globally free
