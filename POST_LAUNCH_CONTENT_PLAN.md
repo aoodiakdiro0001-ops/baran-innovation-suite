@@ -3,6 +3,23 @@
 
 ---
 
+## Wave 1 — New Store Products (live 2026-12-06)
+
+| Product | Link | Price |
+|---|---|---|
+| IconForge — Favicon & App Icon Studio | https://baranavi.gumroad.com/l/abvoga | PWYW $0+ (suggested $19) |
+| CompressLab — Offline Batch Image Compressor | https://baranavi.gumroad.com/l/compresslab | PWYW $0+ (suggested $19) |
+| Secure AI Coding Agent Kit | https://baranavi.gumroad.com/l/secure-ai-agent-kit | $19 |
+| The 60-Minute Security Audit (PDF) | https://baranavi.gumroad.com/l/60-minute-security-audit | $12 |
+
+- Landing page section: "New — Offline Tools & Field Guides" (13 cards total).
+- Promo angle: **100% offline** (no CDN/network), personal+commercial license,
+  `© 2026 Baran` in every README and UI.
+- Suggested next content: one DEV.to/Hashnode post per product (texts in
+  `COMMAND3_TEXTS.md` → "Wave 1 promo posts").
+
+---
+
 ## Track 1 — DEV.to Article (publish first, Day 1)
 
 **Title:**
@@ -124,7 +141,8 @@ How We Passed 100 Buyers on Gumroad: A Developer's Distribution Playbook
 1. The problem (150 words) — agents + untrusted context = injection surface.
 2. The defense architecture (400 words) — isolate, classify, filter, least-privilege.
 3. Live example (300 words) — before/after probe results.
-4. CTA (50 words) — link to free tool + Gumroad Pro version.
+4. CTA (50 words) — link to free tool + Gumroad Pro version + Wave 1 products
+   (`/l/abvoga`, `/l/compresslab`, `/l/secure-ai-agent-kit`, `/l/60-minute-security-audit`).
 
 **Goal of this article:** clear Gumroad's $100 threshold → unlock **Gumroad Discover**.
 

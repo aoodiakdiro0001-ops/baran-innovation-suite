@@ -203,6 +203,90 @@ per-URL verdict list — **first 5 commenters**, one site each.
 
 ---
 
+## Wave 1 promo posts — READY (added 2026-12-06)
+
+> Four new products live. Spacing rule: max 1 post per platform per day.
+
+### Post 5 — DEV.to · IconForge + CompressLab (offline tools)
+
+**URL:** https://dev.to/new
+**Title:**
+
+```
+I Stopped Trusting "Free" Favicon Generators and Image Compressors — So I Built Offline Ones
+```
+
+**Tags:** `webdev`, `javascript`, `privacy`, `opensource`, `productivity`
+
+**Body (copy-paste):**
+
+```markdown
+Every "free favicon generator" and "free image compressor" on page 1 of Google
+is an upload-your-files-to-a-stranger's-server app: a wait screen, a watermark,
+and your product screenshots sitting on someone else's S3 bucket.
+
+Two offline alternatives, one HTML file each, zero network calls:
+
+**IconForge** — drop in text, an emoji, or an image; export the full modern set:
+favicon.ico (16/32/48), PNGs 16–512, Apple touch icon, Android maskable icon,
+PWA manifest icons, and the OG image. Opens with `file://`, works on a plane.
+
+**CompressLab** — drag in a folder of images, pick a quality slider *or* type
+the exact KB you need (binary search finds the quality that hits your target),
+optional resize, EXIF stripped by default (GPS out), ZIP + before/after report
+back. Nothing is uploaded, ever.
+
+- IconForge (pay what you want, $0+): https://baranavi.gumroad.com/l/abvoga
+- CompressLab (pay what you want, $0+): https://baranavi.gumroad.com/l/compresslab
+- Full catalog: https://baranavi-security-tools.vercel.app/
+
+*Disclosure: I built both. They run entirely in your browser — open the HTML
+file and watch the network tab stay empty.*
+```
+
+### Post 6 — Hashnode · Secure AI Coding Agent Kit + 60-Minute Audit
+
+**URL:** https://hashnode.com/new
+**Title:**
+
+```
+Your AI Coding Agent Says "Done." 120 Security Review Prompts Say Otherwise.
+```
+
+**Tags:** `ai`, `security`, `devops`, `productivity`, `web-development`
+
+**Body (copy-paste):**
+
+```markdown
+Claude Code, Cursor, and Codex are generous with "done" and short on paranoia.
+The fix isn't a new platform — it's three plain files:
+
+**Secure AI Coding Agent Kit** ($19, one-time):
+- `AGENTS.md` — 13 sections of standing security rules the agent reads
+  automatically (secrets, injection, deps, auth, CI/CD, containers, AI-feature
+  specifics, plus a "before you say done" checklist with exact commands).
+- 120 copy-paste security review prompts — 12 categories with `<CODE>`/`<DIFF>`
+  placeholders: PR review, secrets, injection, authz, crypto, supply chain,
+  GitHub Actions, containers, headers/CORS/CSRF/SSRF, files & logging, AI/LLM
+  features, incident response.
+- Pre-commit hooks — gitleaks + private-key detection + a guard that blocks
+  hardcoded credentials, wildcard CORS, over-broad workflow permissions,
+  `curl|sh`, force-push. Tested 7/7 detection cases.
+
+**The 60-Minute Security Audit** ($12): a 13-page field checklist — ten timed
+sections, every check a pasteable command (TLS, exposed files, secrets, deps,
+authz, injection, CI/CD, containers, AI features), every tool free and open
+source.
+
+- AI Agent Kit: https://baranavi.gumroad.com/l/secure-ai-agent-kit
+- 60-Minute Audit: https://baranavi.gumroad.com/l/60-minute-security-audit
+- Catalog: https://baranavi-security-tools.vercel.app/
+
+*Disclosure: I built these. Personal + commercial use; you may not resell them.*
+```
+
+---
+
 ## REDdit texts — HOLD until appeal resolves
 
 > Do NOT post these until u/AffectionateFilm4338 is cleared or a replacement
@@ -251,8 +335,11 @@ AI crawlers were eating my NAS bandwidth — audited my robots.txt and it was wr
 - [ ] Hashnode Post 2 — reply to first 5 commenters (0 comments as of 2026-12-04)
 - [ ] DEV.to Post 3 (GHA Bundle) — next day, don't drop 3 posts on one platform at once
 - [ ] Hashnode Post 4 (IndexLens) — same spacing rule
+- [ ] DEV.to Post 5 (IconForge + CompressLab) — Wave 1, texts ready above
+- [ ] Hashnode Post 6 (AI Kit + 60-Minute Audit) — Wave 1, texts ready above
 - [ ] Track each: landing URL present, disclosure line present, first-5 offer honored
 - [ ] Reddit: hold
+- [ ] Update all four Wave 1 links in posts when publishing (see table in POST_LAUNCH_CONTENT_PLAN.md)
 
 ---
 
