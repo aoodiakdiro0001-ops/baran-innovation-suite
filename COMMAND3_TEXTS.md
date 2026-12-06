@@ -12,8 +12,14 @@
     publication **Baranavi Security Tools** (baranavi.hashnode.dev).
   - Tags: ai, security, web-development, performance
   - Verified: landing URL + Gumroad ($19) + disclosure line all present.
-- **Post 3 + Post 4:** NOT published on 2026-12-04 — held for the next day
-  (avoid stacking multiple posts on the same platform in one day).
+- **Post 3 — DEV.to · GitHub Actions Workflow Bundle** (2026-12-06)
+  https://dev.to/aoodiakdiro0001ops/42-cicd-security-workflows-i-got-tired-of-rewriting-now-theyre-one-pr-away-2d35
+  - Tags: security, github, devops, ci (4 max)
+- **Post 4 — Hashnode · IndexLens** (2026-12-06)
+  https://baranavi.hashnode.dev/why-aren-t-your-pages-indexed-ahrefs-costs-99-mo-this-one-command-doesn-t
+  - Tags: seo, javascript, productivity, devtools
+- **Post 5 + Post 6 (Wave 1):** texts ready below, publish next available slot
+  (max 1 post per platform per day).
 - **Reddit:** excluded until the u/AffectionateFilm4338 appeal resolves.
 
 > Reddit is ON HOLD until the appeal for u/AffectionateFilm4338 resolves.
@@ -333,8 +339,8 @@ AI crawlers were eating my NAS bandwidth — audited my robots.txt and it was wr
 - [x] Hashnode Post 2 (CrawlerGuard) — published 2026-12-04 (link above)
 - [ ] DEV.to Post 1 — reply to first 5 commenters with scan results (0 comments as of 2026-12-04)
 - [ ] Hashnode Post 2 — reply to first 5 commenters (0 comments as of 2026-12-04)
-- [ ] DEV.to Post 3 (GHA Bundle) — next day, don't drop 3 posts on one platform at once
-- [ ] Hashnode Post 4 (IndexLens) — same spacing rule
+- [x] DEV.to Post 3 (GHA Bundle) — published 2026-12-06 (link above)
+- [x] Hashnode Post 4 (IndexLens) — published 2026-12-06 (link above)
 - [ ] DEV.to Post 5 (IconForge + CompressLab) — Wave 1, texts ready above
 - [ ] Hashnode Post 6 (AI Kit + 60-Minute Audit) — Wave 1, texts ready above
 - [ ] Track each: landing URL present, disclosure line present, first-5 offer honored
