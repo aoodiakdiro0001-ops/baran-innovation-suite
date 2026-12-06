@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IconForge — Favicon &amp; App Icon Studio</title>
+<style>
+  :root{
+    --bg:#0b0f19; --card:#121826; --border:#1e293b; --text:#e2e8f0;
+    --muted:#94a3b8; --accent:#22d3ee; --success:#10b981; --danger:#f43f5e; --warning:#f59e0b;
+    --r-card:12px; --r-ctl:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:14px; display:flex; flex-direction:column;
+  }
+  header{
+    display:flex; align-items:center; gap:14px; padding:14px 22px;
+    border-bottom:1px solid var(--border); background:var(--card);
+  }
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo .mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;color:#08101c;
+  }
+  .logo h1{font-size:17px;font-weight:700;letter-spacing:.2px}
+  .logo .sub{font-size:12px;color:var(--muted)}
+  .spacer{flex:1}
+  .badge{
+    font-size:11px;font-weight:700;letter-spacing:.6px;color:#34d399;
+    background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.45);
+    padding:5px 12px;border-radius:999px;
+  }
+  .cr{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.4px;white-space:nowrap}
+  .layout{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+  .panel{
+    border-right:1px solid var(--border); padding:18px; overflow-y:auto;
+    background:var(--card);
+  }
+  .main{padding:18px 22px;overflow-y:auto}
+  .tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:var(--r-ctl);border:1px solid var(--border);margin-bottom:18px}
+  .tab{
+    flex:1;text-align:center;padding:8px 6px;border-radius:6px;cursor:pointer;
+    font-size:13px;font-weight:600;color:var(--muted);border:none;background:transparent;
+    font-family:inherit;transition:.15s;
+  }
+  .tab.active{background:var(--accent);color:#08101c}
+  .grp{margin-bottom:16px}
+  .grp label{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .row{display:flex;gap:10px;align-items:center}
+  input[type=text],input[type=number],select{
+    width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);
+    padding:9px 11px;border-radius:var(--r-ctl);font-family:inherit;font-size:14px;
+  }
+  input[type=text]:focus,input[type=number]:focus,select:focus{outline:none;border-color:var(--accent)}
+  input[type=color]{
+    width:44px;height:36px;padding:2px;border:1px solid var(--border);
+    border-radius:var(--r-ctl);background:var(--bg);cursor:pointer;
+  }
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rangeval{font-size:12px;color:var(--accent);font-weight:700;min-width:34px;text-align:right}
+  .drop{
+    border:2px dashed var(--border);border-radius:var(--r-card);padding:22px 14px;
+    text-align:center;color:var(--muted);cursor:pointer;transition:.15s;font-size:13px;
+  }
+  .drop:hover,.drop.over{border-color:var(--accent);color:var(--accent);background:rgba(34,211,238,.05)}
+  .drop .big{font-size:26px;display:block;margin-bottom:6px}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+  .sec-title{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin:20px 0 10px}
+  .sec-title:first-child{margin-top:0}
+  /* master + previews */
+  .stage{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+  .master-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:18px;text-align:center}
+  .master-wrap h3{font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+  #master{width:360px;height:360px;max-width:100%;border-radius:10px;background:
+    repeating-conic-gradient(#1a2233 0 25%,#121826 0 50%) 0 0/24px 24px;
+    border:1px solid var(--border)}
+  .previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .pv{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:14px 16px}
+  .pv h4{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  /* fake browser tab */
+  .fake-tab{display:flex;align-items:center;gap:8px;background:#0d1320;border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;padding:8px 12px;max-width:250px}
+  .fake-tab .t{font-size:12px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fake-tab canvas{width:16px;height:16px;border-radius:3px}
+  .fake-bar{background:#0d1320;border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:6px 12px;font-size:10px;color:#475569}
+  /* home screen */
+  .ios{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .ios canvas{width:60px;height:60px;border-radius:13px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .ios span{font-size:10.5px;color:#cbd5e1}
+  .android{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .android canvas{width:60px;height:60px;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .android span{font-size:10.5px;color:#cbd5e1}
+  /* pwa card */
+  .pwa{display:flex;align-items:center;gap:12px;background:#0d1320;border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+  .pwa canvas{width:44px;height:44px;border-radius:10px}
+  .pwa .n{font-size:13.5px;font-weight:600}
+  .pwa .s{font-size:11px;color:var(--muted)}
+  .pwa .btn{margin-left:auto;background:var(--accent);color:#08101c;font-size:11.5px;font-weight:700;padding:5px 14px;border-radius:999px}
+  /* bookmarks */
+  .bm{display:flex;flex-direction:column;gap:6px}
+  .bm .item{display:flex;align-items:center;gap:9px;background:#0d1320;border:1px solid var(--border);border-radius:7px;padding:7px 10px}
+  .bm canvas{width:16px;height:16px;border-radius:3px}
+  .bm span{font-size:12px;color:#cbd5e1}
+  /* exports */
+  .exports{
+    position:sticky;bottom:0;background:rgba(11,15,25,.96);backdrop-filter:blur(6px);
+    border-top:1px solid var(--border);padding:14px 22px;display:flex;gap:10px;
+    flex-wrap:wrap;align-items:center;z-index:5;
+  }
+  .btn{
+    background:var(--bg);border:1px solid var(--border);color:var(--text);
+    padding:9px 15px;border-radius:var(--r-ctl);font-family:inherit;font-size:13px;
+    font-weight:600;cursor:pointer;transition:.15s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#08101c;font-weight:800}
+  .btn.primary:hover{filter:brightness(1.1);color:#08101c}
+  .ex-label{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .toast{
+    position:fixed;bottom:76px;right:22px;background:var(--success);color:#04120c;
+    font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:var(--r-ctl);
+    opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  .png-ladder{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .png-ladder .sz{
+    background:var(--bg);border:1px solid var(--border);border-radius:6px;
+    padding:6px 10px;font-size:11.5px;color:var(--muted);cursor:pointer;
+  }
+  .png-ladder .sz:hover{border-color:var(--accent);color:var(--accent)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="mark">IF</div>
+    <div>
+      <h1>IconForge</h1>
+      <div class="sub">Favicon &amp; App Icon Studio</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="cr">© 2026 Baran</div>
+  <div class="badge">100% OFFLINE — NOTHING UPLOADED</div>
+</header>
+
+<div class="layout">
+  <!-- ============ LEFT PANEL ============ -->
+  <aside class="panel">
+    <div class="tabs">
+      <button class="tab active" data-mode="text">Text</button>
+      <button class="tab" data-mode="emoji">Emoji</button>
+      <button class="tab" data-mode="image">Image</button>
+    </div>
+
+    <!-- TEXT MODE -->
+    <div id="mode-text">
+      <div class="grp">
+        <label>Characters (1–2)</label>
+        <input type="text" id="txt" value="IF" maxlength="2">
+      </div>
+      <div class="grp">
+        <label>Font size</label>
+        <div class="row">
+          <input type="range" id="txtSize" min="120" max="440" value="300">
+          <span class="rangeval" id="txtSizeV">300</span>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Font weight</label>
+        <select id="txtWeight">
+          <option value="400">Regular</option>
+          <option value="600">Semi-bold</option>
+          <option value="800" selected>Bold</option>
+        </select>
+      </div>
+      <div class="grp">
+        <label>Text color</label>
+        <div class="row"><input type="color" id="txtColor" value="#08101c"><input type="text" id="txtColorT" value="#08101c"></div>
+      </div>
+    </div>
+
+    <!-- EMOJI MODE -->
+    <div id="mode-emoji" class="hidden">
+      <div class="grp">
+        <label>Emoji</label>
+        <input type="text" id="emoji" value="⚡" maxlength="4">
+        <div class="hint">Tap an emoji or type one. Windows: Win + . opens the emoji keyboard.</div>
+        <div class="png-ladder" id="emojiQuick" style="margin-top:10px"></div>
+      </div>
+      <div class="grp">
+        <label>Scale</label>
+        <div class="row">
+          <input type="range" id="emojiScale" min="40" max="130" value="90">
+          <span class="rangeval" id="emojiScaleV">90%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMAGE MODE -->
+    <div id="mode-image" class="hidden">
+      <div class="grp">
+        <label>Source image</label>
+        <div class="drop" id="drop">
+          <span class="big">🖼️</span>
+          Drop an image or click to browse<br>
+          <span style="font-size:11px">PNG · JPG · SVG · WebP — stays on your machine</span>
+        </div>
+        <input type="file" id="file" accept="image/*" class="hidden">
+        <div class="hint" id="imgName">No image selected.</div>
+      </div>
+      <div class="grp">
+        <label>Crop zoom</label>
+        <div class="row">
+          <input type="range" id="imgZoom" min="100" max="300" value="100">
+          <span class="rangeval" id="imgZoomV">100%</span>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Horizontal offset</label>
+        <div class="row">
+          <input type="range" id="imgX" min="-100" max="100" value="0">
+          <span class="rangeval" id="imgXV">0</span>
+        </div>
+      </div>
+      <div class="grp">
+        <label>Vertical offset</label>
+        <div class="row">
+          <input type="range" id="imgY" min="-100" max="100" value="0">
+          <span class="rangeval" id="imgYV">0</span>
+        </div>
+      </div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
+
+    <!-- BACKGROUND (all modes) -->
+    <div class="sec-title">Background</div>
+    <div class="grp">
+      <div class="row" style="margin-bottom:8px">
+        <select id="bgType">
+          <option value="solid" selected>Solid</option>
+          <option value="gradient">Gradient</option>
+          <option value="none">Transparent</option>
+        </select>
+      </div>
+      <div class="row" id="bgSolidRow">
+        <input type="color" id="bg1" value="#22d3ee">
+        <input type="text" id="bg1T" value="#22d3ee" style="flex:1">
+      </div>
+      <div class="row hidden" id="bgGradRow" style="margin-top:8px">
+        <input type="color" id="bg2" value="#0ea5e9">
+        <input type="text" id="bg2T" value="#0ea5e9" style="flex:1">
+        <select id="bgAngle" style="width:96px">
+          <option value="135" selected>135°</option>
+          <option value="90">90°</option>
+          <option value="180">180°</option>
+          <option value="45">45°</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grp">
+      <label>Corner radius</label>
+      <div class="row">
+        <input type="range" id="radius" min="0" max="50" value="22">
+        <span class="rangeval" id="radiusV">22%</span>
+      </div>
+      <div class="hint">Applied to the master canvas. Maskable exports keep their own safe-zone shape.</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="stage">
+      <div class="master-wrap">
+        <h3>Master preview · 512 × 512</h3>
+        <canvas id="master" width="512" height="512"></canvas>
+        <div class="png-ladder" id="pngLadder" style="justify-content:center;margin-top:14px"></div>
+      </div>
+
+      <div class="previews">
+        <div class="pv">
+          <h4>Browser tab</h4>
+          <div class="fake-tab"><canvas id="pvTab" width="16" height="16"></canvas><span class="t">My Project — Home</span></div>
+          <div class="fake-bar">🔒 yourdomain.com</div>
+        </div>
+        <div class="pv">
+          <h4>iOS home screen</h4>
+          <div class="ios"><canvas id="pvIos" width="180" height="180"></canvas><span>My Project</span></div>
+        </div>
+        <div class="pv">
+          <h4>Android adaptive</h4>
+          <div class="android"><canvas id="pvAnd" width="512" height="512"></canvas><span>Launcher circle</span></div>
+        </div>
+        <div class="pv">
+          <h4>PWA install card</h4>
+          <div class="pwa"><canvas id="pvPwa" width="88" height="88"></canvas><div><div class="n">My Project</div><div class="s">yourdomain.com</div></div><div class="btn">Install</div></div>
+        </div>
+        <div class="pv">
+          <h4>Bookmarks bar</h4>
+          <div class="bm">
+            <div class="item"><canvas id="pvBm1" width="16" height="16"></canvas><span>Documentation</span></div>
+            <div class="item"><canvas id="pvBm2" width="16" height="16"></canvas><span>Dashboard</span></div>
+            <div class="item"><canvas id="pvBm3" width="16" height="16"></canvas><span>My Project</span></div>
+          </div>
+        </div>
+        <div class="pv">
+          <h4>Social card · 1200 × 630</h4>
+          <canvas id="pvOg" width="600" height="315" style="width:100%;border-radius:8px;border:1px solid var(--border)"></canvas>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ EXPORTS ============ -->
+<div class="exports">
+  <span class="ex-label">Export</span>
+  <button class="btn primary" id="exZip">⬇ Download all (ZIP)</button>
+  <button class="btn" id="exIco">favicon.ico</button>
+  <button class="btn" id="exApple">apple-touch-icon.png</button>
+  <button class="btn" id="exMaskable">maskable-512.png</button>
+  <button class="btn" id="exManifest">site.webmanifest</button>
+  <button class="btn" id="exOg">og-image.png</button>
+  <button class="btn" id="exPng">PNG 16–512</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= state ================= */
+const S = {
+  mode: "text",
+  text: "IF", fontSize: 300, fontWeight: "800", textColor: "#08101c",
+  emoji: "⚡", emojiScale: 90,
+  img: null, imgName: "", zoom: 100, ox: 0, oy: 0,
+  bgType: "solid", bg1: "#22d3ee", bg2: "#0ea5e9", bgAngle: 135,
+  radius: 22
+};
+const PNG_SIZES = [16, 32, 48, 64, 128, 192, 256, 512];
+const $ = id => document.getElementById(id);
+
+/* ================= drawing ================= */
+function roundRectPath(ctx, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(r, 0);
+  ctx.arcTo(w, 0, w, h, r); ctx.arcTo(w, h, 0, h, r);
+  ctx.arcTo(0, h, 0, 0, r); ctx.arcTo(0, 0, w, 0, r);
+  ctx.closePath();
+}
+
+/** Draw the full master icon on a ctx of size sz (transparent-safe). */
+function drawIcon(ctx, sz, opts){
+  opts = opts || {};
+  const k = sz / 512;
+  ctx.save();
+  ctx.clearRect(0, 0, sz, sz);
+
+  // background
+  if (S.bgType !== "none"){
+    ctx.save();
+    const r = (opts.square ? 0 : S.radius / 100 * 256) * k;
+    if (opts.circle){
+      ctx.beginPath(); ctx.arc(sz/2, sz/2, sz/2, 0, Math.PI*2); ctx.clip();
+    } else if (opts.maskable){
+      // full bleed square (maskable must be edge-to-edge)
+    } else {
+      roundRectPath(ctx, sz, sz, r); ctx.clip();
+    }
+    if (S.bgType === "gradient"){
+      const a = S.bgAngle * Math.PI / 180;
+      const cx = sz/2, cy = sz/2, L = sz;
+      const g = ctx.createLinearGradient(
+        cx - Math.cos(a)*L/2, cy - Math.sin(a)*L/2,
+        cx + Math.cos(a)*L/2, cy + Math.sin(a)*L/2
+      );
+      g.addColorStop(0, S.bg1); g.addColorStop(1, S.bg2);
+      ctx.fillStyle = g;
+    } else {
+      ctx.fillStyle = S.bg1;
+    }
+    ctx.fillRect(0, 0, sz, sz);
+    ctx.restore();
+  }
+
+  // foreground
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  if (S.mode === "text"){
+    ctx.fillStyle = S.textColor;
+    ctx.font = `${S.fontWeight} ${S.fontSize * k}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+    ctx.fillText(S.text || "A", sz/2, sz/2 + S.fontSize * k * 0.03);
+  } else if (S.mode === "emoji"){
+    const fs = 512 * (S.emojiScale / 100) * k;
+    ctx.font = `${fs}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+    ctx.fillText(S.emoji || "⚡", sz/2, sz/2 + fs * 0.04);
+  } else if (S.mode === "image" && S.img){
+    const img = S.img;
+    const zoom = S.zoom / 100;
+    // cover-fit square then apply zoom + offset
+    const base = Math.max(sz / img.width, sz / img.height) * zoom;
+    const w = img.width * base, h = img.height * base;
+    const cx = sz/2 + (S.ox / 100) * sz * 0.5;
+    const cy = sz/2 + (S.oy / 100) * sz * 0.5;
+    ctx.save();
+    if (opts.circle){ ctx.beginPath(); ctx.arc(sz/2, sz/2, sz/2, 0, Math.PI*2); ctx.clip(); }
+    else if (!opts.maskable && !opts.square){
+      roundRectPath(ctx, sz, sz, S.radius / 100 * 256 * k); ctx.clip();
+    }
+    ctx.drawImage(img, cx - w/2, cy - h/2, w, h);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function render(){
+  const m = $("master").getContext("2d");
+  drawIcon(m, 512);
+
+  // tab 16
+  const t = $("pvTab").getContext("2d");
+  t.clearRect(0,0,16,16); drawIcon(t, 16, {square:true});
+  // bookmarks
+  ["pvBm1","pvBm2","pvBm3"].forEach(id=>{
+    const c = $(id).getContext("2d");
+    c.clearRect(0,0,16,16); drawIcon(c, 16, {square:true});
+  });
+  // ios (rounded square, no transparency needed but keep shape)
+  const io = $("pvIos").getContext("2d");
+  io.clearRect(0,0,180,180);
+  io.save(); roundRectPath(io,180,180,40); io.clip();
+  drawIcon(io, 180, {square:true});
+  io.restore();
+  // android circle
+  const an = $("pvAnd").getContext("2d");
+  drawIcon(an, 512, {circle:true});
+  // pwa
+  const pw = $("pvPwa").getContext("2d");
+  pw.clearRect(0,0,88,88); drawIcon(pw, 88, {square:true});
+  // og preview
+  drawOg($("pvOg").getContext("2d"), 600, 315);
+}
+
+function drawOg(ctx, w, h){
+  ctx.save();
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "#0b0f19"; ctx.fillRect(0,0,w,h);
+  // subtle accent glow
+  const g = ctx.createRadialGradient(w*0.8, h*0.2, 10, w*0.8, h*0.2, w*0.6);
+  g.addColorStop(0, "rgba(34,211,238,0.14)"); g.addColorStop(1, "rgba(34,211,238,0)");
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  // icon
+  const s = Math.round(h * 0.5);
+  const ic = document.createElement("canvas"); ic.width = ic.height = 512;
+  drawIcon(ic.getContext("2d"), 512);
+  const x = Math.round(w * 0.075), y = Math.round((h - s)/2);
+  ctx.save();
+  roundRectPath(ctx, s, s, Math.round(s*0.22));
+  ctx.translate(x, y); 
+  // draw rounded icon: clip in destination coords
+  ctx.restore();
+  ctx.save();
+  ctx.translate(x, y);
+  roundRectPath(ctx, s, s, Math.round(s*0.22));
+  ctx.clip();
+  ctx.drawImage(ic, 0, 0, s, s);
+  ctx.restore();
+  // border
+  ctx.save(); ctx.translate(x, y);
+  roundRectPath(ctx, s, s, Math.round(s*0.22));
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+  // text
+  const tx = x + s + Math.round(w*0.045);
+  ctx.fillStyle = "#22d3ee";
+  ctx.font = `700 ${Math.round(h*0.055)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText("BARANAVI SECURITY TOOLS", tx, Math.round(h*0.44));
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${Math.round(h*0.125)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  ctx.fillText("My Project", tx, Math.round(h*0.62));
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = `400 ${Math.round(h*0.062)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  ctx.fillText("Ship faster. Stay secure.", tx, Math.round(h*0.75));
+  ctx.restore();
+}
+
+/* ================= export helpers ================= */
+function canvasAt(size, opts){
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  drawIcon(c.getContext("2d"), size, opts);
+  return c;
+}
+function toBlob(canvas, type, q){
+  return new Promise(res => canvas.toBlob(res, type || "image/png", q));
+}
+function download(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ---- CRC32 + ZIP (STORE) ---- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++){
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(buf){
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+/** files: [{name:string, data:Uint8Array}] -> Blob (STORE, no compression) */
+function makeZip(files){
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  for (const f of files){
+    const nb = enc.encode(f.name);
+    const crc = crc32(f.data);
+    const lh = new Uint8Array(30 + nb.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true); dv.setUint16(6, 0, true); dv.setUint16(8, 0, true);
+    dv.setUint16(10, 0, true); dv.setUint16(12, 0x2821, true); // time/date fixed
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, f.data.length, true);
+    dv.setUint32(22, f.data.length, true);
+    dv.setUint16(26, nb.length, true); dv.setUint16(28, 0, true);
+    lh.set(nb, 30);
+    parts.push(lh, f.data);
+
+    const ch = new Uint8Array(46 + nb.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0, true); cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true); cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, f.data.length, true);
+    cv.setUint32(24, f.data.length, true);
+    cv.setUint16(28, nb.length, true);
+    cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nb, 46);
+    central.push(ch);
+    offset += lh.length + f.data.length;
+  }
+  const cdSize = central.reduce((s, c) => s + c.length, 0);
+  const end = new Uint8Array(22);
+  const ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  return new Blob([...parts, ...central, end], {type: "application/zip"});
+}
+
+/* ---- ICO (PNG entries, 16/32/48) — spec layout: ICONDIR, all entries, then all image data ---- */
+async function makeIco(){
+  const sizes = [16, 32, 48];
+  const blobs = [];
+  for (const s of sizes){
+    const b = await toBlob(canvasAt(s, {square:true}));
+    blobs.push(new Uint8Array(await b.arrayBuffer()));
+  }
+  const count = sizes.length;
+  const dirSize = 6 + 16 * count;
+  // image data offsets: data section starts after dir + entries
+  const offsets = [];
+  let dataOff = dirSize;
+  for (const b of blobs){ offsets.push(dataOff); dataOff += b.length; }
+  // 1) ICONDIR
+  const dir = new Uint8Array(6);
+  const dv = new DataView(dir.buffer);
+  dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, count, true);
+  // 2) all entries contiguous
+  const entries = new Uint8Array(16 * count);
+  const ev = new DataView(entries.buffer);
+  for (let i = 0; i < count; i++){
+    const o = i * 16;
+    const dim = sizes[i] >= 256 ? 0 : sizes[i];
+    ev.setUint8(o + 0, dim); ev.setUint8(o + 1, dim);
+    ev.setUint8(o + 2, 0); ev.setUint8(o + 3, 0);
+    ev.setUint16(o + 4, 1, true); ev.setUint16(o + 6, 32, true);
+    ev.setUint32(o + 8, blobs[i].length, true);
+    ev.setUint32(o + 12, offsets[i], true);
+  }
+  // 3) image data blobs back-to-back
+  return new Blob([dir, entries, ...blobs], {type: "image/x-icon"});
+}
+
+function manifestBlob(){
+  const mf = {
+    name: "My Project",
+    short_name: "My Project",
+    start_url: "./",
+    display: "standalone",
+    background_color: S.bgType === "none" ? "#0b0f19" : S.bg1,
+    theme_color: S.bgType === "none" ? "#0b0f19" : S.bg1,
+    icons: [
+      {src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any"},
+      {src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any"},
+      {src: "maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable"}
+    ]
+  };
+  return new Blob([JSON.stringify(mf, null, 2)], {type: "application/manifest+json"});
+}
+
+/* ================= exports ================= */
+async function exportAll(){
+  const files = [];
+  const push = async (name, blob) => files.push({name, data: new Uint8Array(await blob.arrayBuffer())});
+
+  await push("favicon.ico", await makeIco());
+  for (const s of PNG_SIZES) await push(`icon-${s}.png`, await toBlob(canvasAt(s, {square:true})));
+  await push("apple-touch-icon.png", await toBlob(canvasAt(180, {square:true})));
+  await push("maskable-512.png", await toBlob(canvasAt(512, {maskable:true, square:true})));
+  await push("site.webmanifest", manifestBlob());
+  await push("og-image.png", await toBlob(ogCanvas(1200, 630)));
+  const zip = makeZip(files);
+  download(zip, "iconforge-icon-set.zip");
+  toast(`ZIP ready — ${files.length} files`);
+}
+function ogCanvas(w, h){
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  drawOg(c.getContext("2d"), w, h);
+  return c;
+}
+
+$("exZip").onclick = exportAll;
+$("exIco").onclick = async ()=>{ download(await makeIco(), "favicon.ico"); toast("favicon.ico downloaded"); };
+$("exApple").onclick = async ()=>{ download(await toBlob(canvasAt(180, {square:true})), "apple-touch-icon.png"); toast("apple-touch-icon.png downloaded"); };
+$("exMaskable").onclick = async ()=>{ download(await toBlob(canvasAt(512, {maskable:true, square:true})), "maskable-512.png"); toast("maskable-512.png downloaded"); };
+$("exManifest").onclick = ()=>{ download(manifestBlob(), "site.webmanifest"); toast("site.webmanifest downloaded"); };
+$("exOg").onclick = async ()=>{ download(await toBlob(ogCanvas(1200, 630)), "og-image.png"); toast("og-image.png (1200×630) downloaded"); };
+$("exPng").onclick = async ()=>{
+  for (const s of PNG_SIZES){
+    download(await toBlob(canvasAt(s, {square:true})), `icon-${s}.png`);
+    await new Promise(r => setTimeout(r, 350));
+  }
+  toast("PNG ladder: 16 → 512");
+};
+
+/* PNG quick buttons under master */
+PNG_SIZES.forEach(s => {
+  const b = document.createElement("button");
+  b.className = "sz"; b.textContent = `${s}px`;
+  b.onclick = async ()=>{ download(await toBlob(canvasAt(s, {square:true})), `icon-${s}.png`); toast(`icon-${s}.png downloaded`); };
+  $("pngLadder").appendChild(b);
+});
+
+/* ================= controls ================= */
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    S.mode = tab.dataset.mode;
+    ["text","emoji","image"].forEach(m => $("mode-" + m).classList.toggle("hidden", m !== S.mode));
+    render();
+  };
+});
+
+function bindText(id, key, transform){
+  const el = $(id);
+  el.oninput = () => { S[key] = transform ? transform(el.value) : el.value; render(); };
+}
+bindText("txt", "text");
+bindText("txtWeight", "fontWeight");
+$("txtSize").oninput = e => { S.fontSize = +e.target.value; $("txtSizeV").textContent = e.target.value; render(); };
+$("emoji").oninput = e => { S.emoji = e.target.value; render(); };
+$("emojiScale").oninput = e => { S.emojiScale = +e.target.value; $("emojiScaleV").textContent = e.target.value + "%"; render(); };
+
+// color text inputs sync
+function bindColor(colorId, textId, key){
+  const c = $(colorId), t = $(textId);
+  c.oninput = () => { S[key] = c.value; t.value = c.value; render(); };
+  t.onchange = () => {
+    if (/^#[0-9a-fA-F]{6}$/.test(t.value)){ S[key] = t.value; c.value = t.value; render(); }
+    else t.value = S[key];
+  };
+}
+bindColor("txtColor", "txtColorT", "textColor");
+bindColor("bg1", "bg1T", "bg1");
+bindColor("bg2", "bg2T", "bg2");
+
+$("bgType").onchange = e => {
+  S.bgType = e.target.value;
+  $("bgSolidRow").classList.toggle("hidden", S.bgType !== "solid");
+  $("bgGradRow").classList.toggle("hidden", S.bgType !== "gradient");
+  render();
+};
+$("bgAngle").onchange = e => { S.bgAngle = +e.target.value; render(); };
+$("radius").oninput = e => { S.radius = +e.target.value; $("radiusV").textContent = e.target.value + "%"; render(); };
+
+/* image mode */
+const drop = $("drop"), fileInput = $("file");
+drop.onclick = () => fileInput.click();
+fileInput.onchange = () => { if (fileInput.files[0]) loadImg(fileInput.files[0]); };
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => {
+  const f = e.dataTransfer.files[0];
+  if (f) loadImg(f);
+});
+function loadImg(file){
+  if (!file.type.startsWith("image/")){ toast("Not an image file"); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    S.img = img; S.imgName = file.name;
+    $("imgName").textContent = `${file.name} — ${img.width}×${img.height}`;
+    render();
+  };
+  img.onerror = () => toast("Could not load image");
+  img.src = url;
+}
+$("imgZoom").oninput = e => { S.zoom = +e.target.value; $("imgZoomV").textContent = e.target.value + "%"; render(); };
+$("imgX").oninput = e => { S.ox = +e.target.value; $("imgXV").textContent = e.target.value; render(); };
+$("imgY").oninput = e => { S.oy = +e.target.value; $("imgYV").textContent = e.target.value; render(); };
+
+/* emoji quick pick */
+["⚡","🔥","🛡️","🚀","🎯","💎","🌊","🦊"].forEach(em => {
+  const b = document.createElement("button");
+  b.className = "sz"; b.textContent = em; b.style.fontSize = "16px";
+  b.onclick = () => { S.emoji = em; $("emoji").value = em; render(); };
+  $("emojiQuick").appendChild(b);
+});
+
+/* ================= init ================= */
+render();
+
+/* ================= self-test (?selftest=1) ================= */
+if (location.search.indexOf("selftest") !== -1){
+  (async () => {
+    const R = [];
+    const enc = new TextEncoder();
+    // 1) CRC32 known vector: crc32("123456789") = 0xCBF43926
+    const c = crc32(enc.encode("123456789"));
+    R.push("crc32=" + (c === 0xCBF43926 ? "PASS" : "FAIL:" + c.toString(16)));
+    // 2) ZIP magic + EOCD (signatures are LE: bytes 50 4B 03 04 / 50 4B 05 06)
+    const zb = new Uint8Array(await makeZip([{name:"a.txt", data: enc.encode("hello")}]).arrayBuffer());
+    const sig = (o, b0, b1, b2, b3) => zb[o]===b0 && zb[o+1]===b1 && zb[o+2]===b2 && zb[o+3]===b3;
+    R.push("zipLen=" + zb.length);
+    R.push("zipLocal=" + (sig(0, 0x50, 0x4B, 0x03, 0x04) ? "PASS" : "FAIL:" + [zb[0],zb[1],zb[2],zb[3]].join(",")));
+    R.push("zipEOCD=" + (sig(zb.length-22, 0x50, 0x4B, 0x05, 0x06) ? "PASS" : "FAIL:" + [zb[zb.length-22],zb[zb.length-21],zb[zb.length-20],zb[zb.length-19]].join(",")));
+    // 3) ICO header: reserved=0, type=1, count=3
+    const ib = new Uint8Array(await (await makeIco()).arrayBuffer());
+    R.push("icoLen=" + ib.length);
+    R.push("icoHdr=" + (ib[0]===0 && ib[1]===0 && ib[2]===1 && ib[3]===0 && ib[4]===3 && ib[5]===0 ? "PASS" : "FAIL:" + [ib[0],ib[1],ib[2],ib[3],ib[4],ib[5]].join(",")));
+    // entry0 image offset is at bytes 18..21 (entry starts at 6, offset field at +12)
+    const io = (ib[18] | (ib[19]<<8) | (ib[20]<<16) | (ib[21]<<24)) >>> 0;
+    R.push("icoOff=" + io);
+    R.push("icoPng=" + (ib[io]===0x89 && ib[io+1]===0x50 && ib[io+2]===0x4E && ib[io+3]===0x47 ? "PASS" : "FAIL@"+io+" b=" + [ib[io],ib[io+1],ib[io+2],ib[io+3]].join(",")));
+    // 4) master canvas actually painted
+    const d = $("master").getContext("2d").getImageData(0,0,512,512).data;
+    let nz = 0; for (let i = 3; i < d.length; i += 4) if (d[i] !== 0) nz++;
+    R.push("masterPainted=" + (nz > 150000 ? "PASS" : "FAIL:" + nz));
+    // 5) manifest JSON valid
+    try { JSON.parse(await manifestBlob().text()); R.push("manifest=PASS"); }
+    catch(e){ R.push("manifest=FAIL"); }
+    const el = document.createElement("div");
+    el.id = "SELFTEST";
+    el.style.cssText = "position:fixed;inset:0;background:#0b0f19;color:#e2e8f0;z-index:9999;font:700 34px monospace;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:40px;text-align:center";
+    const pass = R.every(r => r.indexOf("FAIL") === -1);
+    el.innerHTML = "<div style='font-size:64px;color:" + (pass ? "#10b981" : "#f43f5e") + "'>" + (pass ? "ALL PASS" : "FAILURES") + "</div>" +
+      R.map(r => "<div style='color:" + (r.indexOf("FAIL")===-1 ? "#22d3ee" : "#f43f5e") + "'>" + r + "</div>").join("");
+    document.body.appendChild(el);
+    document.title = "SELFTEST:" + R.join(",");
+  })();
+}
+</script>
+</body>
+</html>

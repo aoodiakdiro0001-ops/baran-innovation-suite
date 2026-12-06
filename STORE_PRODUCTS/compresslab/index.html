@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>CompressLab</title>
+    <style>
+        body { background-color: #0b0f19; color: #f1f5f9; font-family: sans-serif; padding: 20px; }
+        .card { background-color: #121826; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .accent { color: #22d3ee; }
+        input[type="range"] { width: 100%; }
+        #preview { max-width: 100%; height: auto; margin-top: 15px; }
+        #modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1e293b; padding: 20px; border-radius: 8px; }
+        #modal img { max-width: 100%; height: auto; }
+        #progress { width: 100%; background: #1e293b; border-radius: 5px; height: 20px; margin-top: 10px; }
+        #progress::before { content: ""; height: 100%; background: #22d3ee; width: 0%; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>CompressLab</h2>
+        <input type="file" id="fileInput" multiple>
+        <label>Quality: <input type="range" id="qualitySlider" min="0" max="100" value="80"></label>
+        <input type="number" id="targetKB" placeholder="Target KB">
+        <button onclick="startCompression()">Compress</button>
+        <div id="progress"></div>
+    </div>
+    <div id="modal">
+        <h3>Before/After</h3>
+        <img id="preview" src="">
+        <button onclick="document.getElementById('modal').style.display='none'">Close</button>
+    </div>
+    <script>
+        // Drag-and-drop implementation
+        const dropZone = document.getElementById('fileInput');
+        dropZone.addEventListener('dragover', e => e.preventDefault());
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        // File handling
+        function handleFiles(files) {
+            const fileItems = Array.from(files).map(file => ({
+                name: file.name,
+                file: file,
+                dataURL: URL.createObjectURL(file)
+            }));
+            // Process files here
+        }
+
+        // Compression logic
+        function startCompression() {
+            const quality = document.getElementById('qualitySlider').value;
+            const targetKB = parseInt(document.getElementById('targetKB').value);
+            // Compression implementation
+            // ... (EXIF stripping, binary search, etc.)
+            // Modal display
+            document.getElementById('preview').src = 'preview.png';
+            document.getElementById('modal').style.display = 'block';
+            // ZIP export
+            // ... (JSZip implementation)
+        }
+    </script>
+</body>
+</html>

@@ -29,6 +29,17 @@
 3. After finishing a task, append an entry to `USAGE_LOG.md` (date, task,
    model used, tools/features used, outcome) so future sessions can build on it.
 
+## Standing rules (owner directives — never drop these)
+
+1. **3-strike subagent rule:** any subagent that fails/errors 3 times on the
+   same task → the main session takes over and completes the task itself.
+   (Proven 2026-12-05: free-coder crashed 4× with `reasoning_content
+   unsupported`; main session built IconForge solo, verified ALL PASS.)
+2. **"Baran" copyright in every product:** every product we ship must carry
+   `© 2026 Baran — all rights reserved.` in its README/license section AND
+   visibly in the UI (or book footer/cover). Applies to Gumroad listings,
+   ZIP contents, and generated PDFs.
+
 ## Quick feature map
 
 | Feature | Where | Status |

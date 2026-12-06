@@ -1,0 +1,30 @@
+# Baranavi Secure AI Coding Agent Kit — pre-commit hooks
+# Install:  pip install pre-commit  &&  pre-commit install
+# Run once: pre-commit run --all-files
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+        name: gitleaks (secrets)
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+      - id: check-added-large-files
+        args: ['--maxkb=1024']
+      - id: detect-private-key
+        name: detect private keys
+
+  - repo: local
+    hooks:
+      - id: baranavi-dangerous-patterns
+        name: Baranavi dangerous patterns
+        entry: bash hooks/block-dangerous.sh
+        language: system
+        pass_filenames: false
+        always_run: true
