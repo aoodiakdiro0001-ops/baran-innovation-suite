@@ -28,6 +28,23 @@
 
 ---
 
+## Agensi links — PENDING (reference in posts when live)
+
+> Four Agensi links. Fill in when the listing is approved, then append the
+> affiliate link to every post published after that point.
+
+| # | Link | Purpose | URL |
+|---|---|---|---|
+| 1 | Audit Skill — Free | free listing ($0, undercuts $5+ default) | `TBD — after upload` |
+| 2 | Audit Skill — Pro | paid listing ($9.99, undercuts $20+ default) | `TBD — after upload` |
+| 3 | Affiliate link | referral tracking — earns on every sale | `TBD — seller dashboard` |
+| 4 | Seller storefront | profile link for bios | `TBD — seller dashboard` |
+
+- **Rule:** once live, append link **3 (affiliate)** to every promo post so
+  referrals are attributed to you. Links 1–2 go in any "get it here" line.
+
+---
+
 ## Post 1 — DEV.to · ExposedScan
 
 **URL:** https://dev.to/new
@@ -337,12 +354,16 @@ AI crawlers were eating my NAS bandwidth — audited my robots.txt and it was wr
 
 - [x] DEV.to Post 1 (ExposedScan) — published 2026-12-04 (link above)
 - [x] Hashnode Post 2 (CrawlerGuard) — published 2026-12-04 (link above)
-- [ ] DEV.to Post 1 — reply to first 5 commenters with scan results (0 comments as of 2026-12-04)
+- [ ] DEV.to Post 1 — reply to first 5 commenters with scan results (0 comments as of 2026-12-08)
 - [ ] Hashnode Post 2 — reply to first 5 commenters (0 comments as of 2026-12-04)
 - [x] DEV.to Post 3 (GHA Bundle) — published 2026-12-06 (link above)
 - [x] Hashnode Post 4 (IndexLens) — published 2026-12-06 (link above)
-- [ ] DEV.to Post 5 (IconForge + CompressLab) — Wave 1, texts ready above
-- [ ] Hashnode Post 6 (AI Kit + 60-Minute Audit) — Wave 1, texts ready above
+- [x] DEV.to Post 5 (IconForge + CompressLab) — published 2026-12-08
+  https://dev.to/aoodiakdiro0001ops/i-stopped-trusting-free-favicon-generators-and-image-compressors-so-i-built-offline-ones-23k6
+  (tags: javascript, webdev, opensource, privacy)
+- [x] Hashnode Post 6 (AI Kit + 60-Minute Audit) — published 2026-12-08
+  https://baranavi.hashnode.dev/your-ai-coding-agent-says-done-120-security-review-prompts-say-otherwise
+  (tags: ai, security, devops, productivity, web-development)
 - [ ] Track each: landing URL present, disclosure line present, first-5 offer honored
 - [ ] Reddit: hold
 - [ ] Update all four Wave 1 links in posts when publishing (see table in POST_LAUNCH_CONTENT_PLAN.md)

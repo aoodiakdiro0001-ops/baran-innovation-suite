@@ -20,6 +20,29 @@
 
 ---
 
+## Wave 2 — Agensi.io listings (UPLOADED 2026-12-08, in review)
+
+> Both listings submitted with clean ZIPs (sales content stripped after
+> rejection) and are **Pending Review / In review** as of 2026-12-08.
+> Basic = Free ($0). Pro = Free for now (switch to One-time $9.99 once
+> payouts are connected). Fill the four links when approved.
+> Pricing undercuts the Agensi platform defaults to pull buyers:
+> **Free = $0** (default $5+) · **Pro = $9.99** (planned).
+
+| # | Link | Purpose | URL |
+|---|---|---|---|
+| 1 | Audit Skill — Free | main free listing ($0) | `TBD — after approval` |
+| 2 | Audit Skill — Pro | paid listing ($9.99 planned) | `TBD — after approval` |
+| 3 | Affiliate link | referral tracking — earns on every sale | `TBD — from seller dashboard` |
+| 4 | Seller storefront | profile link for bios | `TBD — from seller dashboard` |
+
+- Link **3 (affiliate)** is the priority: put it at the top of `README.md` and
+  in every promo post so every sale is tracked to you.
+- Links **1–2** are the product pages buyers land on from the store.
+- Fill all four into `COMMAND3_TEXTS.md` before publishing any Wave 2 post.
+
+---
+
 ## Track 1 — DEV.to Article (publish first, Day 1)
 
 **Title:**

@@ -1,5 +1,9 @@
 # 🛡️ Cyber-SentinelBaran
 
+> 🔍 **audit-skill — Read-Only Security Auditor for AI Agents & SKILL.md**
+> متوفر الآن على **Agensi**: [النسخة المجانية — Free](TBD) · [Pro — $9.99](TBD) · [رابط الإحالة — Affiliate](TBD) · [المتجر — Storefront](TBD)
+> *(الروابط تُملأ بعد اعتماد حساب البائع — راجع `AGENSI/SALES_PAGE.md`)*
+
 <div dir="rtl">
 
 ## منظومة الفحص الأمني، اختبار الاختراق، والحماية الذاتية اللامركزية

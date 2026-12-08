@@ -96,3 +96,55 @@ Append one entry per completed task. Format:
     files.upload; content ZIP = Content tab hidden input; react-select Tags
     must be typed with key presses (fill() wipes existing chips); slug field
     only sticks when the permalink is globally free
+
+## 2026-12-07 — Agensi Basic edition built + 4 link slots in promo docs
+
+- Model: `opencode/mimo-v2.6-flash-free` (hosted free)
+- Features: shell (pwsh + python line-range surgery), edit/write/grep/read
+- Outcome: done — Basic ($0) ZIP ready at `AGENSI/dist/audit-skill-basic.zip`
+  (68.7 KB, 17 entries): `selftest: ALL PASS`, 26 rules, `edition=basic`,
+  v1.0.0; stripped ALL Pro surface from shipped source (SEC016-021 rules,
+  render_sarif/render_html, `--baseline`/`--rules` flags, Pro fixtures) so the
+  $9.99 Pro tier stays protected; docs needed no changes (already Basic-only);
+  © 2026 Baran present in LICENSE/README/index.html. Added 4 Agensi link
+  slots (Free $0 / Pro $9.99 / Affiliate / Storefront) as TBD rows in
+  `POST_LAUNCH_CONTENT_PLAN.md` + `COMMAND3_TEXTS.md`.
+- BLOCKED: `audit-skill-pro.zip` selftest broken (6 fixtures missing —
+  bidi/dropper/extract/unsafe/clipboard/beacon — + `render_sarif` type crash)
+  — must fix before selling Pro; Agensi upload + saashunt.best publish need a
+  connected browser + user email/wallet codes.
+
+
+## 2026-12-08 — Agensi resubmit (clean) + Gumroad 5-day reminder + Posts 5&6
+
+- Model: `opencode/mimo-v2.6-flash-free` (hosted free)
+- Features: browser MCP (tabs/evaluate/click/fill/press/snapshot), webfetch, edit/write/grep
+- Outcome:
+  - **Agensi**: root cause of both rejections = sales content in `index.html`
+    (Gumroad link + LAUNCH25 + price/wallets). Stripped both editions
+    (`AGENSI/fix_index.py`, 5 + 14 transforms), Pro index.html rebranded
+    byte-identical-copy bug fixed (26 -> 32 rules, SEC016-021, SARIF/HTML/
+    baseline/custom-rules). Rebuilt clean ZIPs (basic 17 / pro 23 entries,
+    `sales-content hits: NONE`), both selftests ALL PASS. **Basic + Pro
+    resubmitted -> both Pending Review / In review.** Pro submitted as
+    **Free** per user decision (One-time $9.99 deferred until payouts
+    connected; allowed, no subscribers yet).
+  - **Gumroad reminder (4 items)**: (1) sales = 3 total, all $0 Excalibur
+    free copies -> vmnkiz/pjxxx = 0 sales, $0 total; (2) threshold 4-5 sales
+    / $100 NOT met -> Discover NOT enabled (risk-review step skipped);
+    (3) no new buyers -> no thank-you messages needed; (4) Reddit
+    u/AffectionateFilm4338 appeal NOT resolved — all 5 posts still
+    "removed by Reddit's filters" -> COMMAND3_TEXTS re-publish ignored
+    (account itself posts normally: last post 5d, comment yesterday).
+  - **Content plan**: Post 5 published on DEV.to (IconForge+CompressLab,
+    tags javascript/webdev/opensource/privacy) and Post 6 on Hashnode
+    (AI Kit+60-Minute Audit, tags ai/security/devops/productivity/
+    web-development) — both verified live via webfetch. 0 comments on
+    Posts 1-4 (first-5 replies still pending). Checklist updated in
+    `COMMAND3_TEXTS.md`; Wave 2 status -> "UPLOADED, in review" in
+    `POST_LAUNCH_CONTENT_PLAN.md`.
+- Gotchas: Hashnode tag input — `fill()` wipes existing chips; must click
+  Tags box, type with `press` key-by-key, click suggestion button; do NOT
+  Ctrl+A/Backspace after chips exist (deletes chips). Agensi edit pages:
+  never `location.reload()` (loses price/ZIP); Save opens Version panel +
+  final-review alertdialog -> click "Submit for review".
